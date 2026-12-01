@@ -1,0 +1,151 @@
+import React, { useEffect, useState } from "react";
+import { getTasks, addTask, updateTask, deleteTask } from "../../services/taskService";
+
+const TaskManagement = () => {
+    const [tasks, setTasks] = useState([]);
+    const [title, setTitle] = useState("");
+    const [description, setDescription] = useState("");
+    const [editingId, setEditingId] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState("");
+
+    // Fetch tasks
+    const fetchTasks = async () => {
+        try {
+            const response = await getTasks();
+            setTasks(response.data);
+        } catch (error) {
+            setMessage("Failed to fetch tasks");
+        }
+    };
+
+    useEffect(() => {
+        fetchTasks();
+    }, []);
+
+    // Add or update task
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (!title.trim()) {
+            setMessage("Task title is required");
+            return;
+        }
+
+        try {
+            setLoading(true);
+
+            const taskData = {
+                title: title.trim(),
+                description: description.trim()
+            };
+
+            if (editingId) {
+                await updateTask(editingId, taskData);
+                setMessage("Task updated successfully!");
+            } else {
+                await addTask(taskData);
+                setMessage("Task added successfully!");
+            }
+
+            setTitle("");
+            setDescription("");
+            setEditingId(null);
+
+            await fetchTasks();
+
+        } catch (error) {
+            setMessage(error.response?.data?.message || "Operation failed");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    // Edit task
+    const handleEdit = (task) => {
+        setTitle(task.title);
+        setDescription(task.description || "");
+        setEditingId(task._id);
+        setMessage("");
+    };
+
+    // Delete task
+    const handleDelete = async (id) => {
+        if (!window.confirm("Are you sure you want to delete this task?")) {
+            return;
+        }
+
+        try {
+            await deleteTask(id);
+            setMessage("Task deleted successfully!");
+            await fetchTasks();
+        } catch (error) {
+            setMessage("Failed to delete task");
+        }
+    };
+
+    return (
+        <div className="p-6">
+            <h1 className="text-2xl font-bold mb-5">Task Management</h1>
+
+            {message && (
+                <p className="mb-4 text-blue-600">{message}</p>
+            )}
+
+            <form onSubmit={handleSubmit} className="bg-white p-5 rounded shadow mb-6">
+                <input
+                    type="text"
+                    placeholder="Task Title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className="border p-2 w-full mb-3 rounded"
+                />
+
+                <textarea
+                    placeholder="Task Description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    className="border p-2 w-full mb-3 rounded"
+                />
+
+                <button
+                    type="submit"
+                    disabled={loading}
+                    className="bg-blue-600 text-white px-4 py-2 rounded"
+                >
+                    {loading ? "Please wait..." : editingId ? "Update Task" : "Add Task"}
+                </button>
+            </form>
+
+            <h2 className="text-xl font-semibold mb-3">All Tasks</h2>
+
+            {tasks.length === 0 ? (
+                <p>No tasks found.</p>
+            ) : (
+                tasks.map((task) => (
+                    <div key={task._id} className="bg-gray-100 p-4 mb-3 rounded">
+                        <h3 className="font-bold">{task.title}</h3>
+                        <p>{task.description}</p>
+                        <p className="text-sm">Status: {task.status}</p>
+
+                        <button
+                            onClick={() => handleEdit(task)}
+                            className="bg-yellow-500 text-white px-3 py-1 rounded mr-2 mt-2"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            onClick={() => handleDelete(task._id)}
+                            className="bg-red-600 text-white px-3 py-1 rounded mt-2"
+                        >
+                            Delete
+                        </button>
+                    </div>
+                ))
+            )}
+        </div>
+    );
+};
+
+export default TaskManagement;
