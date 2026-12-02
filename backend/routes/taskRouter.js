@@ -1,4 +1,5 @@
 import express from "express";
+import upload from "../middleware/upload.js";
 
 import {
     getTasks,
@@ -14,13 +15,13 @@ const router = express.Router();
 router.get("/", getTasks);
 
 // add task
-router.post("/", addTask);
+router.post("/", upload.single("attachment"), addTask);
 
 // get one task
 router.get("/:id", getTask);
 
 // update task
-router.put("/:id", updateTask);
+router.put("/:id", upload.single("attachment"), updateTask);
 
 // delete task
 router.delete("/:id", deleteTask);

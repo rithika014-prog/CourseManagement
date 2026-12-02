@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { getTasks, addTask, updateTask, deleteTask } from "../../services/taskService";
 
+const USER_ID = "6b0eea8eaf27bc1069454100";
 const TaskManagement = () => {
     const [tasks, setTasks] = useState([]);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [attachment, setAttachment] = useState(null);
     const [editingId, setEditingId] = useState(null);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
@@ -32,24 +34,36 @@ const TaskManagement = () => {
             return;
         }
 
+        // Validate image size (5 MB maximum)
+        if (attachment && attachment.size > 5 * 1024 * 1024) {
+            setMessage("Image size must be less than 5 MB");
+            return;
+        }
+
         try {
             setLoading(true);
 
-            const taskData = {
-                title: title.trim(),
-                description: description.trim()
-            };
+            const formData = new FormData();
+
+            formData.append("title", title.trim());
+            formData.append("description", description.trim());
+            formData.append("userId", USER_ID);
+
+            if (attachment) {
+                formData.append("attachment", attachment);
+            }
 
             if (editingId) {
-                await updateTask(editingId, taskData);
+                await updateTask(editingId, formData);
                 setMessage("Task updated successfully!");
             } else {
-                await addTask(taskData);
+                await addTask(formData);
                 setMessage("Task added successfully!");
             }
 
             setTitle("");
             setDescription("");
+            setAttachment(null);
             setEditingId(null);
 
             await fetchTasks();
@@ -108,6 +122,13 @@ const TaskManagement = () => {
                     className="border p-2 w-full mb-3 rounded"
                 />
 
+                <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setAttachment(e.target.files[0])}
+                    className="border p-2 w-full mb-3 rounded"
+                />
+
                 <button
                     type="submit"
                     disabled={loading}
@@ -127,6 +148,13 @@ const TaskManagement = () => {
                         <h3 className="font-bold">{task.title}</h3>
                         <p>{task.description}</p>
                         <p className="text-sm">Status: {task.status}</p>
+                        {task.attachment?.url && (
+                            <img
+                                src={task.attachment.url}
+                                alt="Task attachment"
+                                className="mt-3 w-48 h-40 object-cover rounded shadow"
+                            />
+                        )}
 
                         <button
                             onClick={() => handleEdit(task)}

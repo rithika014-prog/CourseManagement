@@ -15,6 +15,14 @@ const taskSchema = new mongoose.Schema({
         enum: ["Pending", "In Progress", "Completed"],
         default: "Pending"
     },
+    attachment: {
+        url: {
+            type: String
+        },
+        publicId: {
+            type: String
+        }
+    },
 
     userId: {
         type: mongoose.Schema.Types.ObjectId,
