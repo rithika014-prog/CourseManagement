@@ -14,6 +14,8 @@ import Course from './components/Course'
 import ErrorBoundary from './components/ErrorBoundary'
 import TaskManagement from './pages/Tasks/TaskManagement'
 import UserManagement from './pages/Users/UserManagement'
+import Login from './pages/Login'
+import Register from './pages/Register'
 
 const App = () => {
 
@@ -33,6 +35,8 @@ const App = () => {
         <div className="flex-1">
           <ErrorBoundary>
             <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Register />} />
               <Route path="/" element={<DashBoard />} />
 
               <Route path="/courses" element={<AvailableCourses />} />

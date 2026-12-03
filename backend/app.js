@@ -1,6 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 import errorHandler from "./middleware/errorHandler.js";
 import userRouter from "./routes/userRouter.js";
@@ -12,8 +13,13 @@ const app = express();
 // Read JSON data from request body
 app.use(express.json());
 
+app.use(cookieParser());
+
 // Enable CORS
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 
 // Add security headers
 app.use(helmet());
