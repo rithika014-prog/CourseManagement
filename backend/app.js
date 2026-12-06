@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import errorHandler from "./middleware/errorHandler.js";
 import userRouter from "./routes/userRouter.js";
 import taskRouter from "./routes/taskRouter.js";
+import aiRouter from "./routes/aiRouter.js";
 
 
 const app = express();
@@ -29,6 +30,7 @@ app.use("/api/users", userRouter);
 
 // Task API routes
 app.use("/api/tasks", taskRouter);
+app.use("/api/ai", aiRouter);
 
 // Simple API route
 app.get("/", (req, res) => {

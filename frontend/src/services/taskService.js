@@ -24,3 +24,11 @@ export const updateTask = (id, taskData) => {
 export const deleteTask = (id) => {
     return API.delete(`/tasks/${id}`);
 };
+
+// AI Task Summarizer
+export const summarizeTask = (title, description) => {
+    return API.post("/ai/summarize", {
+        title,
+        description
+    });
+};

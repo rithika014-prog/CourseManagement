@@ -1,4 +1,5 @@
 import Task from "../models/Task.js";
+import User from "../models/User.js";
 import cloudinary from "../config/cloudinary.js";
 
 const uploadToCloudinary = (fileBuffer) => {
@@ -21,9 +22,28 @@ const uploadToCloudinary = (fileBuffer) => {
     });
 };
 // get all tasks
+// Get tasks based on user role
 export const getTasks = async (req, res, next) => {
     try {
-        const tasks = await Task.find();
+        const user = await User.findById(req.user.id).select("role");
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User not found"
+            });
+        }
+
+        let tasks;
+
+        if (user.role === "admin") {
+            // Admin can view all tasks
+            tasks = await Task.find();
+        } else {
+            // Member can view only their tasks
+            tasks = await Task.find({
+                userId: user._id
+            });
+        }
 
         res.status(200).json(tasks);
 
@@ -31,18 +51,14 @@ export const getTasks = async (req, res, next) => {
         next(error);
     }
 };
-// add task
+
+// Add task with authenticated user ownership
 export const addTask = async (req, res, next) => {
     try {
         let attachment = {};
 
         if (req.file) {
             const result = await uploadToCloudinary(req.file.buffer);
-            const deleteFromCloudinary = async (publicId) => {
-                if (publicId) {
-                    await cloudinary.uploader.destroy(publicId);
-                }
-            };
 
             attachment = {
                 url: result.secure_url,
@@ -50,9 +66,14 @@ export const addTask = async (req, res, next) => {
             };
         }
 
+        const { title, description, status } = req.body;
+
         const task = await Task.create({
-            ...req.body,
-            attachment
+            title,
+            description,
+            status,
+            attachment,
+            userId: req.user.id
         });
 
         res.status(201).json(task);
@@ -61,10 +82,28 @@ export const addTask = async (req, res, next) => {
         next(error);
     }
 };
-// get one task
+
+// Get one task based on user role
 export const getTask = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const user = await User.findById(req.user.id).select("role");
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User not found"
+            });
+        }
+
+        let task;
+
+        if (user.role === "admin") {
+            task = await Task.findById(req.params.id);
+        } else {
+            task = await Task.findOne({
+                _id: req.params.id,
+                userId: user._id
+            });
+        }
 
         if (!task) {
             return res.status(404).json({
@@ -78,10 +117,28 @@ export const getTask = async (req, res, next) => {
         next(error);
     }
 };
-// update task
+
+// Update task based on user role
 export const updateTask = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const user = await User.findById(req.user.id).select("role");
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User not found"
+            });
+        }
+
+        let task;
+
+        if (user.role === "admin") {
+            task = await Task.findById(req.params.id);
+        } else {
+            task = await Task.findOne({
+                _id: req.params.id,
+                userId: user._id
+            });
+        }
 
         if (!task) {
             return res.status(404).json({
@@ -91,7 +148,12 @@ export const updateTask = async (req, res, next) => {
 
         const oldPublicId = task.attachment?.publicId;
 
-        Object.assign(task, req.body);
+        // Update only permitted fields
+        const { title, description, status } = req.body;
+
+        if (title !== undefined) task.title = title;
+        if (description !== undefined) task.description = description;
+        if (status !== undefined) task.status = status;
 
         if (req.file) {
             const result = await uploadToCloudinary(req.file.buffer);
@@ -104,9 +166,8 @@ export const updateTask = async (req, res, next) => {
 
         await task.save();
 
-        // Delete previous image after successful update
         if (req.file && oldPublicId) {
-            await deleteFromCloudinary(oldPublicId);
+            await cloudinary.uploader.destroy(oldPublicId);
         }
 
         res.status(200).json(task);
@@ -115,10 +176,28 @@ export const updateTask = async (req, res, next) => {
         next(error);
     }
 };
-// delete task
+
+// Delete task based on user role
 export const deleteTask = async (req, res, next) => {
     try {
-        const task = await Task.findById(req.params.id);
+        const user = await User.findById(req.user.id).select("role");
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User not found"
+            });
+        }
+
+        let task;
+
+        if (user.role === "admin") {
+            task = await Task.findById(req.params.id);
+        } else {
+            task = await Task.findOne({
+                _id: req.params.id,
+                userId: user._id
+            });
+        }
 
         if (!task) {
             return res.status(404).json({
@@ -126,10 +205,12 @@ export const deleteTask = async (req, res, next) => {
             });
         }
 
-        await Task.findByIdAndDelete(req.params.id);
+        await Task.findByIdAndDelete(task._id);
 
         if (task.attachment?.publicId) {
-            await deleteFromCloudinary(task.attachment.publicId);
+            await cloudinary.uploader.destroy(
+                task.attachment.publicId
+            );
         }
 
         res.status(200).json({

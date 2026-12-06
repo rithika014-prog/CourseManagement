@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { getTasks, addTask, updateTask, deleteTask } from "../../services/taskService";
+import {
+    getTasks,
+    addTask,
+    updateTask,
+    deleteTask,
+    summarizeTask
+} from "../../services/taskService";
 
 const USER_ID = "6b0eea8eaf27bc1069454100";
 const TaskManagement = () => {
@@ -10,6 +16,8 @@ const TaskManagement = () => {
     const [editingId, setEditingId] = useState(null);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
+    const [summaries, setSummaries] = useState({});
+    const [summarizingId, setSummarizingId] = useState(null);
 
     // Fetch tasks
     const fetchTasks = async () => {
@@ -72,6 +80,31 @@ const TaskManagement = () => {
             setMessage(error.response?.data?.message || "Operation failed");
         } finally {
             setLoading(false);
+        }
+    };
+
+    // AI Task Summarizer
+    const handleSummarize = async (task) => {
+        try {
+            setSummarizingId(task._id);
+            setMessage("");
+
+            const response = await summarizeTask(
+                task.title,
+                task.description || ""
+            );
+
+            setSummaries((prev) => ({
+                ...prev,
+                [task._id]: response.data.summary
+            }));
+
+        } catch (error) {
+            setMessage(
+                error.response?.data?.message || "AI summarization failed"
+            );
+        } finally {
+            setSummarizingId(null);
         }
     };
 
@@ -148,6 +181,17 @@ const TaskManagement = () => {
                         <h3 className="font-bold">{task.title}</h3>
                         <p>{task.description}</p>
                         <p className="text-sm">Status: {task.status}</p>
+                        {summaries[task._id] && (
+                            <div className="bg-purple-100 border border-purple-300 p-3 mt-3 rounded">
+                                <h4 className="font-bold text-purple-800 mb-2">
+                                    ✨ AI Generated Summary
+                                </h4>
+
+                                <p className="text-gray-800 whitespace-pre-line">
+                                    {summaries[task._id]}
+                                </p>
+                            </div>
+                        )}
                         {task.attachment?.url && (
                             <img
                                 src={task.attachment.url}
@@ -161,6 +205,16 @@ const TaskManagement = () => {
                             className="bg-yellow-500 text-white px-3 py-1 rounded mr-2 mt-2"
                         >
                             Edit
+                        </button>
+
+                        <button
+                            onClick={() => handleSummarize(task)}
+                            disabled={summarizingId === task._id}
+                            className="bg-purple-600 text-white px-3 py-1 rounded mr-2 mt-2 disabled:opacity-50"
+                        >
+                            {summarizingId === task._id
+                                ? "Generating..."
+                                : "✨ Summarize with AI"}
                         </button>
 
                         <button

@@ -51,6 +51,15 @@ const Sidebar = () => {
                     Course Management
                 </NavLink>
 
+                <NavLink to="/tasks" className={linkStyle}>
+                    <span>📋</span>
+                    Task Management
+                </NavLink>
+
+                <NavLink to="/users" className={linkStyle}>
+                    <span>👥</span>
+                    User Management
+                </NavLink>
             </nav>
 
             <div className="mt-12 rounded-xl bg-blue-50 p-4">

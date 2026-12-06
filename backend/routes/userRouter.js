@@ -11,26 +11,32 @@ import {
     logoutUser
 } from "../controllers/userController.js";
 
+import authMiddleware from "../middleware/authMiddleware.js";
+import authorizeRoles from "../middleware/roleMiddleware.js";
+
 const router = express.Router();
 
-// Authentication routes
+// Public authentication routes
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 router.post("/logout", logoutUser);
 
-// get all users
+// Admin-only routes
+router.use(authMiddleware, authorizeRoles("admin"));
+
+// Get all users
 router.get("/", getUsers);
 
-// add user
+// Add user
 router.post("/", addUser);
 
-// get one user
+// Get one user
 router.get("/:id", getUser);
 
-// update user
+// Update user
 router.put("/:id", updateUser);
 
-// delete user
+// Delete user
 router.delete("/:id", deleteUser);
 
 export default router;
