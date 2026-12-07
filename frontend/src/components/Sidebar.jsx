@@ -1,79 +1,86 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
+import React from "react";
+import { NavLink } from "react-router-dom";
 
 const Sidebar = () => {
 
-    const linkStyle = ({ isActive }) =>
-        `flex items-center gap-3 px-4 py-3 rounded-xl mb-2 transition-all duration-300 font-medium ${
-            isActive
-                ? 'bg-blue-900 text-white shadow-md'
-                : 'text-slate-600 hover:bg-blue-100 hover:text-blue-900'
-        }`
+    const menuItems = [
+        { name: "Dashboard", path: "/", icon: "🏠", end: true },
+        { name: "Available Courses", path: "/courses", icon: "📚" },
+        { name: "Course Registration", path: "/register", icon: "📝" },
+        { name: "My Registrations", path: "/my-courses", icon: "🎓" },
+        { name: "Faculty", path: "/faculty", icon: "👨‍🏫" },
+        { name: "Course Management", path: "/course-management", icon: "⚙️" },
+        { name: "Task Management", path: "/tasks", icon: "📋" },
+        { name: "Activity Feed", path: "/activity", icon: "⚡" },
+        { name: "Workspace Chat", path: "/chat", icon: "💬" },
+        { name: "User Management", path: "/users", icon: "👥" }
+    ];
 
     return (
-        <aside className="w-64 min-h-screen bg-slate-50 border-r border-slate-200 p-5">
+        <aside className="w-64 shrink-0 min-h-screen border-r border-slate-200 bg-white p-5 shadow-sm">
 
-            <div className="mb-8">
-                <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            {/* Sidebar Heading */}
+            <div className="mb-8 px-2">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
                     Main Menu
-                </h2>
+                </p>
+                <div className="mt-3 h-1 w-12 rounded-full bg-gradient-to-r from-blue-600 to-purple-500"></div>
             </div>
 
-            <nav>
+            {/* Navigation */}
+            <nav className="space-y-2">
 
-                <NavLink to="/" end className={linkStyle}>
-                    <span>🏠</span>
-                    Dashboard
-                </NavLink>
+                {menuItems.map((item, index) => (
 
-                <NavLink to="/courses" className={linkStyle}>
-                    <span>📚</span>
-                    Available Courses
-                </NavLink>
+                    <NavLink
+                        key={index}
+                        to={item.path}
+                        end={item.end}
+                        className={({ isActive }) =>
+                            `group flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-semibold transition-all duration-300 ${
+                                isActive
+                                    ? "bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg shadow-blue-200"
+                                    : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
+                            }`
+                        }
+                    >
 
-                <NavLink to="/register" className={linkStyle}>
-                    <span>📝</span>
-                    Course Registration
-                </NavLink>
+                        <span className="text-xl transition-transform duration-300 group-hover:scale-110">
+                            {item.icon}
+                        </span>
 
-                <NavLink to="/my-courses" className={linkStyle}>
-                    <span>🎓</span>
-                    My Registrations
-                </NavLink>
+                        <span>{item.name}</span>
 
-                <NavLink to="/faculty" className={linkStyle}>
-                    <span>👨‍🏫</span>
-                    Faculty
-                </NavLink>
+                    </NavLink>
 
-                <NavLink to="/course-management" className={linkStyle}>
-                    <span>⚙️</span>
-                    Course Management
-                </NavLink>
+                ))}
 
-                <NavLink to="/tasks" className={linkStyle}>
-                    <span>📋</span>
-                    Task Management
-                </NavLink>
-
-                <NavLink to="/users" className={linkStyle}>
-                    <span>👥</span>
-                    User Management
-                </NavLink>
             </nav>
 
-            <div className="mt-12 rounded-xl bg-blue-50 p-4">
-                <p className="text-sm font-semibold text-blue-900">
+
+            {/* Student Portal Card */}
+            <div className="mt-12 rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-xl shadow-sm">
+                    🎓
+                </div>
+
+                <h3 className="text-sm font-bold text-blue-950">
                     Student Portal
+                </h3>
+
+                <p className="mt-2 text-xs leading-5 text-slate-600">
+                    Manage your courses, registrations and academic activities in one place.
                 </p>
 
-                <p className="text-xs text-slate-500 mt-2">
-                    Manage your courses and registrations in one place.
-                </p>
+                <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-blue-200">
+                    <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-blue-600 to-purple-500"></div>
+                </div>
+
             </div>
 
         </aside>
-    )
-}
+    );
+};
 
-export default Sidebar
+export default Sidebar;

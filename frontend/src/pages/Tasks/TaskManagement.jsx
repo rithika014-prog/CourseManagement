@@ -12,6 +12,7 @@ const TaskManagement = () => {
     const [tasks, setTasks] = useState([]);
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
+    const [status, setStatus] = useState("Pending");
     const [attachment, setAttachment] = useState(null);
     const [editingId, setEditingId] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -56,6 +57,7 @@ const TaskManagement = () => {
             formData.append("title", title.trim());
             formData.append("description", description.trim());
             formData.append("userId", USER_ID);
+            formData.append("status", status);
 
             if (attachment) {
                 formData.append("attachment", attachment);
@@ -71,6 +73,7 @@ const TaskManagement = () => {
 
             setTitle("");
             setDescription("");
+            setStatus("Pending");
             setAttachment(null);
             setEditingId(null);
 
@@ -112,6 +115,7 @@ const TaskManagement = () => {
     const handleEdit = (task) => {
         setTitle(task.title);
         setDescription(task.description || "");
+        setStatus(task.status || "Pending");
         setEditingId(task._id);
         setMessage("");
     };
@@ -154,6 +158,16 @@ const TaskManagement = () => {
                     onChange={(e) => setDescription(e.target.value)}
                     className="border p-2 w-full mb-3 rounded"
                 />
+
+                <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    className="border p-2 w-full mb-3 rounded"
+                >
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
 
                 <input
                     type="file"

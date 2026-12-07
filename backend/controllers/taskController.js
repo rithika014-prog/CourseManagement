@@ -1,6 +1,7 @@
 import Task from "../models/Task.js";
 import User from "../models/User.js";
 import cloudinary from "../config/cloudinary.js";
+import logger from "../utils/logger.js";
 
 const uploadToCloudinary = (fileBuffer) => {
     return new Promise((resolve, reject) => {
@@ -74,6 +75,22 @@ export const addTask = async (req, res, next) => {
             status,
             attachment,
             userId: req.user.id
+        });
+        // Winston audit log
+        logger.info("Task Created", {
+            userId: req.user.id,
+            taskId: task._id,
+            taskTitle: task.title,
+            action: "CREATE"
+        });
+
+        // Live activity notification
+        req.app.get("io").emit("workspaceActivity", {
+            message: `${task.title} was created`,
+            action: "CREATE",
+            taskId: task._id,
+            userId: req.user.id,
+            timestamp: new Date()
         });
 
         res.status(201).json(task);
@@ -165,6 +182,22 @@ export const updateTask = async (req, res, next) => {
         }
 
         await task.save();
+        // Winston audit log
+        logger.info("Task Updated", {
+            userId: req.user.id,
+            taskId: task._id,
+            taskTitle: task.title,
+            action: "UPDATE"
+        });
+
+        // Live activity notification
+        req.app.get("io").emit("workspaceActivity", {
+            message: `${task.title} was updated`,
+            action: "UPDATE",
+            taskId: task._id,
+            userId: req.user.id,
+            timestamp: new Date()
+        });
 
         if (req.file && oldPublicId) {
             await cloudinary.uploader.destroy(oldPublicId);
@@ -206,6 +239,22 @@ export const deleteTask = async (req, res, next) => {
         }
 
         await Task.findByIdAndDelete(task._id);
+        // Winston audit log
+        logger.info("Task Deleted", {
+            userId: req.user.id,
+            taskId: task._id,
+            taskTitle: task.title,
+            action: "DELETE"
+        });
+
+        // Live activity notification
+        req.app.get("io").emit("workspaceActivity", {
+            message: `${task.title} was deleted`,
+            action: "DELETE",
+            taskId: task._id,
+            userId: req.user.id,
+            timestamp: new Date()
+        });
 
         if (task.attachment?.publicId) {
             await cloudinary.uploader.destroy(

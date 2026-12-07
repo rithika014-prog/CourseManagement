@@ -16,6 +16,8 @@ import TaskManagement from './pages/Tasks/TaskManagement'
 import UserManagement from './pages/Users/UserManagement'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import ActivityFeed from './components/ActivityFeed'
+import Chat from './components/Chat'
 
 const App = () => {
 
@@ -54,6 +56,8 @@ const App = () => {
               <Route path="/faculty" element={<Faculty />} />
               <Route path="/course-management" element={<Course />} />
               <Route path="/tasks" element={<TaskManagement />} />
+              <Route path="/activity" element={<ActivityFeed />} />
+              <Route path="/chat" element={<Chat />} />
               <Route path="/users" element={<UserManagement />} />
             </Routes>
           </ErrorBoundary>

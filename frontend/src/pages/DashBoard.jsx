@@ -1,5 +1,5 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
+import React from "react";
+import { NavLink } from "react-router-dom";
 
 const DashBoard = () => {
 
@@ -8,104 +8,176 @@ const DashBoard = () => {
             title: "Available Courses",
             value: "24",
             icon: "📚",
-            color: "bg-blue-100 text-blue-700"
+            color: "bg-blue-100",
+            text: "text-blue-600",
+            border: "border-blue-500"
         },
         {
             title: "Registered Courses",
             value: "03",
             icon: "🎓",
-            color: "bg-green-100 text-green-700"
+            color: "bg-emerald-100",
+            text: "text-emerald-600",
+            border: "border-emerald-500"
         },
         {
             title: "Faculty Members",
             value: "12",
             icon: "👨‍🏫",
-            color: "bg-purple-100 text-purple-700"
+            color: "bg-purple-100",
+            text: "text-purple-600",
+            border: "border-purple-500"
         },
         {
             title: "Total Credits",
             value: "12",
             icon: "⭐",
-            color: "bg-orange-100 text-orange-700"
+            color: "bg-orange-100",
+            text: "text-orange-600",
+            border: "border-orange-500"
         }
-    ]
+    ];
 
     const courses = [
         {
             name: "Data Structures",
             code: "CS201",
             department: "CSE",
-            credits: 4
+            credits: 4,
+            icon: "💻",
+            color: "from-blue-500 to-indigo-600"
         },
         {
             name: "Database Management",
             code: "CS202",
             department: "IT",
-            credits: 3
+            credits: 3,
+            icon: "🗄️",
+            color: "from-purple-500 to-pink-500"
         },
         {
             name: "Java Programming",
             code: "CS203",
             department: "CSE",
-            credits: 4
+            credits: 4,
+            icon: "☕",
+            color: "from-orange-400 to-red-500"
         }
-    ]
+    ];
+
+    const actions = [
+        {
+            title: "Register for Courses",
+            description: "Explore and register for available courses.",
+            icon: "📝",
+            link: "/register",
+            color: "bg-blue-50",
+            text: "text-blue-700"
+        },
+        {
+            title: "My Registrations",
+            description: "View your registered courses.",
+            icon: "🎓",
+            link: "/my-courses",
+            color: "bg-purple-50",
+            text: "text-purple-700"
+        },
+        {
+            title: "Explore Faculty",
+            description: "Discover faculty members and departments.",
+            icon: "👨‍🏫",
+            link: "/faculty",
+            color: "bg-emerald-50",
+            text: "text-emerald-700"
+        }
+    ];
 
     return (
-        <div className="flex-1 min-h-screen bg-slate-100 p-6 md:p-8">
+        <div className="min-h-screen bg-slate-100 p-5 md:p-8">
 
-            {/* Welcome Section */}
-            <div className="bg-gradient-to-r from-blue-950 to-blue-700 rounded-2xl p-8 text-white shadow-lg">
+            {/* Welcome Banner */}
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-blue-900 to-blue-600 p-8 md:p-10 text-white shadow-xl">
 
-                <p className="text-blue-200 text-sm mb-2">
-                    STUDENT ACADEMIC PORTAL
-                </p>
+                <div className="relative z-10 max-w-2xl">
 
-                <h1 className="text-3xl font-bold mb-3">
-                    Welcome Back! 👋
-                </h1>
+                    <span className="inline-block rounded-full bg-white/15 px-4 py-2 text-xs font-semibold tracking-wider text-blue-100">
+                        STUDENT ACADEMIC PORTAL
+                    </span>
 
-                <p className="text-blue-100">
-                    Manage your courses, registrations and academic activities
-                    from one place.
-                </p>
+                    <h1 className="mt-5 text-3xl md:text-4xl font-bold">
+                        Welcome Back! 👋
+                    </h1>
 
-                <NavLink
-                    to="/courses"
-                    className="inline-block mt-6 bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-100 transition"
-                >
-                    Explore Courses →
-                </NavLink>
+                    <p className="mt-4 text-sm md:text-base leading-7 text-blue-100">
+                        Your academic journey starts here. Manage your courses,
+                        registrations and learning activities all in one place.
+                    </p>
+
+                    <NavLink
+                        to="/courses"
+                        className="inline-flex items-center gap-2 mt-7 rounded-xl bg-white px-6 py-3 font-semibold text-blue-900 shadow-lg transition hover:-translate-y-1 hover:bg-blue-50"
+                    >
+                        Explore Courses
+                        <span>→</span>
+                    </NavLink>
+
+                </div>
+
+                {/* Decorative Illustration */}
+                <div className="absolute right-10 top-1/2 hidden -translate-y-1/2 lg:flex h-48 w-48 items-center justify-center rounded-full border border-white/20 bg-white/10 text-8xl shadow-2xl">
+                    🎓
+                </div>
+
+                <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl"></div>
+
+                <div className="absolute -bottom-24 right-1/4 h-64 w-64 rounded-full bg-purple-400/20 blur-3xl"></div>
 
             </div>
 
-            {/* Statistics Section */}
-            <div className="mt-8">
 
-                <h2 className="text-xl font-bold text-slate-800 mb-5">
-                    Dashboard Overview
-                </h2>
+            {/* Statistics */}
+            <section className="mt-9">
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                <div className="mb-5 flex items-center justify-between">
+
+                    <div>
+                        <h2 className="text-xl font-bold text-slate-800">
+                            Dashboard Overview
+                        </h2>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            Your academic summary at a glance
+                        </p>
+                    </div>
+
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
                     {stats.map((item, index) => (
 
                         <div
                             key={index}
-                            className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-lg transition duration-300 border border-slate-100"
+                            className={`rounded-2xl border-l-4 ${item.border} border-y border-r border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
                         >
 
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl ${item.color}`}>
-                                {item.icon}
+                            <div className="flex items-center justify-between">
+
+                                <div>
+                                    <p className="text-sm font-medium text-slate-500">
+                                        {item.title}
+                                    </p>
+
+                                    <h3 className="mt-3 text-3xl font-bold text-slate-800">
+                                        {item.value}
+                                    </h3>
+                                </div>
+
+                                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${item.color} text-2xl`}>
+                                    {item.icon}
+                                </div>
+
                             </div>
-
-                            <h3 className="text-slate-500 text-sm mt-4">
-                                {item.title}
-                            </h3>
-
-                            <p className="text-3xl font-bold text-slate-800 mt-2">
-                                {item.value}
-                            </p>
 
                         </div>
 
@@ -113,60 +185,84 @@ const DashBoard = () => {
 
                 </div>
 
-            </div>
+            </section>
+
 
             {/* Popular Courses */}
-            <div className="mt-10">
+            <section className="mt-10">
 
-                <div className="flex justify-between items-center mb-5">
+                <div className="mb-6 flex items-center justify-between">
 
-                    <h2 className="text-xl font-bold text-slate-800">
-                        Popular Courses
-                    </h2>
+                    <div>
+                        <h2 className="text-xl font-bold text-slate-800">
+                            Popular Courses
+                        </h2>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            Discover your learning opportunities
+                        </p>
+                    </div>
 
                     <NavLink
                         to="/courses"
-                        className="text-blue-700 font-semibold text-sm hover:underline"
+                        className="text-sm font-semibold text-blue-700 transition hover:text-purple-700"
                     >
                         View All →
                     </NavLink>
 
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
 
                     {courses.map((course, index) => (
 
                         <div
                             key={index}
-                            className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition duration-300"
+                            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
                         >
 
-                            <div className="flex justify-between items-center">
+                            {/* Course Header */}
+                            <div className={`flex items-center justify-between bg-gradient-to-r ${course.color} p-6 text-white`}>
 
-                                <div className="bg-blue-100 text-blue-800 p-3 rounded-xl text-2xl">
-                                    📖
+                                <div>
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                                        {course.code}
+                                    </p>
+
+                                    <h3 className="mt-2 text-xl font-bold">
+                                        {course.name}
+                                    </h3>
                                 </div>
 
-                                <span className="bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">
-                                    Available
-                                </span>
+                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+                                    {course.icon}
+                                </div>
 
                             </div>
 
-                            <h3 className="text-lg font-bold text-slate-800 mt-5">
-                                {course.name}
-                            </h3>
 
-                            <p className="text-sm text-slate-500 mt-2">
-                                Course Code: {course.code}
-                            </p>
+                            {/* Course Details */}
+                            <div className="p-6">
 
-                            <div className="flex justify-between text-sm text-slate-600 mt-5 border-t pt-4">
+                                <div className="flex items-center justify-between">
 
-                                <span>{course.department}</span>
+                                    <span className="rounded-full bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-700">
+                                        {course.department}
+                                    </span>
 
-                                <span>{course.credits} Credits</span>
+                                    <span className="text-sm font-medium text-slate-600">
+                                        {course.credits} Credits
+                                    </span>
+
+                                </div>
+
+                                <NavLink
+                                    to="/courses"
+                                    className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-600 hover:text-white"
+                                >
+                                    Explore Course →
+                                </NavLink>
 
                             </div>
 
@@ -176,44 +272,61 @@ const DashBoard = () => {
 
                 </div>
 
-            </div>
+            </section>
+
 
             {/* Quick Actions */}
-            <div className="mt-10 bg-white p-6 rounded-2xl shadow-sm">
+            <section className="mt-10">
 
-                <h2 className="text-xl font-bold text-slate-800 mb-5">
-                    Quick Actions
-                </h2>
+                <div className="mb-6">
+                    <h2 className="text-xl font-bold text-slate-800">
+                        Quick Actions
+                    </h2>
 
-                <div className="flex flex-wrap gap-4">
+                    <p className="mt-1 text-sm text-slate-500">
+                        Access your academic activities quickly
+                    </p>
+                </div>
 
-                    <NavLink
-                        to="/register"
-                        className="bg-blue-900 text-white px-5 py-3 rounded-lg hover:bg-blue-800 transition"
-                    >
-                        + Register for Course
-                    </NavLink>
 
-                    <NavLink
-                        to="/my-courses"
-                        className="bg-slate-100 text-slate-800 px-5 py-3 rounded-lg hover:bg-slate-200 transition"
-                    >
-                        View My Courses
-                    </NavLink>
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
 
-                    <NavLink
-                        to="/faculty"
-                        className="bg-slate-100 text-slate-800 px-5 py-3 rounded-lg hover:bg-slate-200 transition"
-                    >
-                        View Faculty
-                    </NavLink>
+                    {actions.map((action, index) => (
+
+                        <NavLink
+                            key={index}
+                            to={action.link}
+                            className="group flex items-center gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                        >
+
+                            <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${action.color} text-3xl transition group-hover:scale-110`}>
+                                {action.icon}
+                            </div>
+
+                            <div>
+                                <h3 className={`font-bold text-slate-800 transition group-hover:${action.text}`}>
+                                    {action.title}
+                                </h3>
+
+                                <p className="mt-2 text-sm leading-6 text-slate-500">
+                                    {action.description}
+                                </p>
+
+                                <p className="mt-3 text-sm font-semibold text-blue-600">
+                                    Open →
+                                </p>
+                            </div>
+
+                        </NavLink>
+
+                    ))}
 
                 </div>
 
-            </div>
+            </section>
 
         </div>
-    )
-}
+    );
+};
 
-export default DashBoard
+export default DashBoard;
