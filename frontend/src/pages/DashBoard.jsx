@@ -93,18 +93,18 @@ const DashBoard = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-slate-100 p-5 md:p-8">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/70 p-4 sm:p-6 lg:p-8">
 
             {/* Welcome Banner */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-blue-900 to-blue-600 p-8 md:p-10 text-white shadow-xl">
+            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-indigo-950 via-indigo-800 to-blue-600 p-8 md:p-12 text-white shadow-2xl shadow-indigo-200/60">
 
                 <div className="relative z-10 max-w-2xl">
 
-                    <span className="inline-block rounded-full bg-white/15 px-4 py-2 text-xs font-semibold tracking-wider text-blue-100">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold tracking-widest text-blue-100 backdrop-blur-md">
                         STUDENT ACADEMIC PORTAL
                     </span>
 
-                    <h1 className="mt-5 text-3xl md:text-4xl font-bold">
+                    <h1 className="mt-6 text-4xl font-extrabold tracking-tight md:text-5xl">
                         Welcome Back! 👋
                     </h1>
 
@@ -158,7 +158,7 @@ const DashBoard = () => {
 
                         <div
                             key={index}
-                            className={`rounded-2xl border-l-4 ${item.border} border-y border-r border-slate-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
+                            className={`group rounded-2xl border ${item.border} border-opacity-30 bg-white/90 p-6 shadow-md shadow-slate-200/50 backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-indigo-100`} 
                         >
 
                             <div className="flex items-center justify-between">
@@ -168,12 +168,12 @@ const DashBoard = () => {
                                         {item.title}
                                     </p>
 
-                                    <h3 className="mt-3 text-3xl font-bold text-slate-800">
+                                    <h3 className="mt-3 text-4xl font-extrabold tracking-tight text-slate-800">
                                         {item.value}
                                     </h3>
                                 </div>
 
-                                <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${item.color} text-2xl`}>
+                                <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${item.color} text-3xl shadow-sm transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110`}>
                                     {item.icon}
                                 </div>
 
@@ -219,11 +219,11 @@ const DashBoard = () => {
 
                         <div
                             key={index}
-                            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+                            className="group overflow-hidden rounded-3xl border border-white/80 bg-white shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl hover:shadow-indigo-200/60"
                         >
 
                             {/* Course Header */}
-                            <div className={`flex items-center justify-between bg-gradient-to-r ${course.color} p-6 text-white`}>
+                            <div className={`relative flex items-center justify-between overflow-hidden bg-gradient-to-br ${course.color} p-7 text-white`}>
 
                                 <div>
                                     <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
@@ -235,7 +235,7 @@ const DashBoard = () => {
                                     </h3>
                                 </div>
 
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 text-3xl">
+                                <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/30 bg-white/20 text-4xl shadow-lg backdrop-blur-md transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110">
                                     {course.icon}
                                 </div>
 

@@ -27,8 +27,14 @@ export const deleteTask = (id) => {
 
 // AI Task Summarizer
 export const summarizeTask = (title, description) => {
-    return API.post("/ai/summarize", {
-        title,
-        description
-    });
+    return API.post(
+        "/ai/summarize",
+        {
+            title,
+            description
+        },
+        {
+            timeout: 30000
+        }
+    );
 };

@@ -49,7 +49,7 @@ Task Description: ${description}
 `;
 
         const response = await ai.interactions.create({
-            model: "gemini-3.8-flash",
+            model: "gemini-3.1-flash-lite",
             input: prompt,
             store: false
         });
@@ -60,6 +60,21 @@ Task Description: ${description}
 
     } catch (error) {
         console.error("AI Summarization Error:", error.message);
+
+        const status = error.status || error.statusCode;
+
+        if (status === 429 || error.message.includes("429")) {
+            return res.status(429).json({
+                message: "Daily AI request limit reached. Please try again later."
+            });
+        }
+
+        if (status === 503 || error.message.includes("503")) {
+            return res.status(503).json({
+                message: "Gemini is currently busy. Please try again in a few moments."
+            });
+        }
+
         next(error);
     }
 };
