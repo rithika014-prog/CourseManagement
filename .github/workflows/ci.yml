@@ -29,8 +29,9 @@ jobs:
       - name: Run Jest Tests
         working-directory: backend
         env:
-          MONGO_URI: ${{ secrets.MONGO_TEST_URI }}
-        run: npm test 
+          MONGO_TEST_URI: ${{ secrets.MONGO_TEST_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: npm test
 
   security:
     name: Snyk Security Scan
